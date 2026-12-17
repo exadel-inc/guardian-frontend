@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import execa from 'execa';
+import { execa } from 'execa';
 
 const error = (ctx) => {
 	ctx.messages.push(
@@ -20,7 +20,8 @@ const task = {
 			[
 				{
 					title: 'Compile',
-					task: () => execa('tsc', ['--noEmit']),
+					task: () =>
+						execa('tsc', ['--noEmit'], { preferLocal: true }),
 					onError: error,
 				},
 			],

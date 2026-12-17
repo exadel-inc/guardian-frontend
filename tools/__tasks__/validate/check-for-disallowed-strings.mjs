@@ -1,4 +1,4 @@
-import execa from 'execa';
+import { execa } from 'execa';
 import chalk from 'chalk';
 import disallowedStrings from '../../../disallowed-strings.mjs';
 
@@ -9,15 +9,14 @@ const task = {
 		Promise.all(
 			disallowedStrings.map(
 				({ regex, message, maxOccurrences, pathspecs }) =>
-					execa
-						.stdout('git', [
-							'grep',
-							'-Ein',
-							'--color',
-							regex.source,
-							...pathspecs,
-						])
-						.then((matches) => matches.split('\n'))
+					execa('git', [
+						'grep',
+						'-Ein',
+						'--color',
+						regex.source,
+						...pathspecs,
+					])
+						.then(({ stdout }) => stdout.split('\n'))
 						.then((matches) => {
 							if (matches.length > maxOccurrences) {
 								const msg = [
@@ -38,7 +37,7 @@ const task = {
 							// For us, this is not actually an error state so we swallow the
 							// error by returning a fake resolved Promise.
 							if (
-								err.code === 1 &&
+								err.exitCode === 1 &&
 								err.stdout === '' &&
 								err.stderr === ''
 							) {
