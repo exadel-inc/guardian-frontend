@@ -1,4 +1,4 @@
-import execa from 'execa';
+import { execa } from 'execa';
 import split from 'split';
 
 import 'any-observable/register/rxjs-all.js';
@@ -8,7 +8,7 @@ import rxjs from 'rxjs';
 import rxjsOperators from 'rxjs/operators/index.js';
 
 const exec = (cmd, args, opts) => {
-	const cp = execa(cmd, args, opts);
+	const cp = execa(cmd, args, { preferLocal: true, ...opts });
 
 	return rxjs
 		.merge(
@@ -31,7 +31,7 @@ const task = {
 							{
 								title: 'JS tests',
 								task: () =>
-									exec('jest', null, {
+									exec('jest', [], {
 										env: {
 											/**
 											 * We test some things like relative dates and formatting

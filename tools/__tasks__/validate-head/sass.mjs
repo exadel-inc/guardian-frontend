@@ -1,4 +1,4 @@
-import execa from 'execa';
+import { execa } from 'execa';
 import chalk from 'chalk';
 import os from 'node:os';
 import getChangedFiles from '../lib/get-changed-files.js';
@@ -23,13 +23,12 @@ const task = {
 								proc.then(() =>
 									Promise.all(
 										batchedFiles.map((filePath) =>
-											execa
-												.shell(
-													`git show HEAD:${filePath} | pnpm stylelint --max-warnings 0 '${filePath}'`,
-												)
-												.catch((e) => {
-													errors.push(e);
-												}),
+											execa(
+												`git show HEAD:${filePath} | pnpm stylelint --max-warnings 0 '${filePath}'`,
+												{ shell: true },
+											).catch((e) => {
+												errors.push(e);
+											}),
 										),
 									),
 								);

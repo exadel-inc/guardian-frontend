@@ -4,7 +4,7 @@
 const fs = require('fs');
 const { promisify } = require('util');
 const path = require('path');
-const execa = require('execa');
+const { execa, execaSync } = require('execa');
 const chalk = require('chalk');
 const getChangedFiles = require('../tools/__tasks__/lib/get-changed-files');
 
@@ -15,8 +15,7 @@ const confirmIfMainMessage = `${chalk.red(
         'You are about to push main!'
     )}\nIs that what you intended?`
 )} [y/N]`;
-const confirmIfMain = execa
-    .shell(
+const confirmIfMain = execa(
         `
         protected_branch='main'
         current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\\(.*\\),\\1,')
@@ -35,6 +34,7 @@ const confirmIfMain = execa
         fi
         `,
         {
+            shell: true,
             stdio: 'inherit',
         }
     )
@@ -72,10 +72,9 @@ const updateTOC = changed => {
     if (changed.some(file => file.includes('docs/'))) {
         const docs = path.resolve('docs');
         const readme = path.resolve(docs, 'README.md');
-        return execa
-            .stdout(path.resolve(docs, 'generate-toc.sh'))
-            .then(toc => writeFile(readme, toc, 'utf8'))
-            .then(() => execa.sync('git', ['add', readme]))
+        return execa(path.resolve(docs, 'generate-toc.sh'))
+            .then(({ stdout }) => writeFile(readme, stdout, 'utf8'))
+            .then(() => execaSync('git', ['add', readme]))
             .then(() => changed);
     }
     return changed;
