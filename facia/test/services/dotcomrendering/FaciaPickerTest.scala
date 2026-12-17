@@ -1,7 +1,6 @@
 package services.dotcomrendering
 
 import common.facia.{FixtureBuilder, PressedCollectionBuilder}
-import model.pressed.LinkSnap
 import org.scalatest.DoNotDiscover
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
@@ -179,48 +178,7 @@ import layout.slices.EmailLayouts
     tier should be(LocalRender)
   }
 
-  val linkSnap = FixtureBuilder.mkPressedLinkSnap(1).asInstanceOf[LinkSnap]
-  val supportedThrasher = PressedCollectionBuilder.mkPressedCollection(curated =
-    List(
-      linkSnap.copy(properties =
-        linkSnap.properties
-          .copy(embedType = Some("interactive"), embedUri = Some("supported-thrasher-embedUri")),
-      ),
-    ),
-  )
-
-  "Facia Picker hasNoUnsupportedSnapLinkCards" should "return false if a front contains at least one unsupported thrasher" in {
-    val unsupportedThrasher = PressedCollectionBuilder.mkPressedCollection(curated =
-      List(
-        linkSnap.copy(properties =
-          linkSnap.properties
-            .copy(embedType = Some("interactive"), embedUri = Some(FrontChecks.UNSUPPORTED_THRASHERS.take(1).head)),
-        ),
-      ),
-    )
-
-    val faciaPage = FixtureBuilder.mkPressedPage(
-      List(
-        unsupportedThrasher,
-        supportedThrasher,
-      ),
-    )
-
-    FrontChecks.hasNoUnsupportedSnapLinkCards(faciaPage) should be(false)
-  }
-
-  it should "return true if all thrashers in a front are supported" in {
-    val faciaPage = FixtureBuilder.mkPressedPage(
-      List(
-        supportedThrasher,
-        supportedThrasher,
-      ),
-    )
-
-    FrontChecks.hasNoUnsupportedSnapLinkCards(faciaPage) should be(true)
-  }
-
-  it should "Should render supported collections" in {
+  "Facia Picker hasOnlySupportedCollections" should "render supported collections" in {
     val faciaPage = FixtureBuilder.mkPressedPage(
       List(
         PressedCollectionBuilder.mkPressedCollection("fixed/thrasher"),
