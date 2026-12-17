@@ -55,7 +55,7 @@ jobs:
 
   build:
     needs: [ client-validate, client-build ]
-    runs-on: 8core-ubuntu-latest-frontend
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
