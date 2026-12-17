@@ -171,6 +171,29 @@ class DotcomRenderingUtilsTest extends AnyFlatSpec with Matchers with MockitoSug
     DotcomRenderingUtils.ensureSummaryTitle(testBlock1).title should be(Some("I have a title"))
   }
 
+  "orderBlocks" should "order blocks newest first, keeping body order when publish dates are identical" in {
+    def block(id: String, firstPublished: Long): Block =
+      Block(
+        id = id,
+        bodyHtml = "",
+        bodyTextSummary = "",
+        title = None,
+        attributes = BlockAttributes(),
+        published = true,
+        createdDate = None,
+        firstPublishedDate = Some(CapiDateTime(firstPublished, "")),
+        publishedDate = None,
+        lastModifiedDate = None,
+        createdBy = None,
+        lastModifiedBy = None,
+        elements = Seq(),
+      )
+
+    val blocks = Seq(block("a", 1000L), block("b", 2000L), block("c", 2000L), block("d", 3000L))
+
+    DotcomRenderingUtils.orderBlocks(blocks).map(_.id) should be(Seq("d", "b", "c", "a"))
+  }
+
   // --- Affiliate disclaimer tests ---
 
   /** Helper to build a minimal Article with a specific body HTML and showAffiliateLinks flag. */
