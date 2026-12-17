@@ -203,8 +203,8 @@ importers:
         specifier: ^7.29.10
         version: 7.29.14
       '@braze/web-sdk':
-        specifier: 5.8.1
-        version: 5.8.1
+        specifier: 7.2.0
+        version: 7.2.0
       '@emotion/cache':
         specifier: ^11.13.1
         version: 11.14.0
@@ -1308,8 +1308,8 @@ packages:
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
 
-  '@braze/web-sdk@5.8.1':
-    resolution: {integrity: sha512-J7op9y15tGwAKBXYT2rVryV59+YvRekWHk3lq1Z+oqsNa+BdrboiHTa3r7eBPww8TVcRtWDoreG2Sb3ELAb37w==}
+  '@braze/web-sdk@7.2.0':
+    resolution: {integrity: sha512-TD/4RbnhfXKlKYz5JaFxK9Ubhp5e24AJl5BYYoxB2sBPWDpT9HJgcNmxQxl8O2BJEte4xK6b+v5Tp9tg7lJDMg==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -5985,7 +5985,7 @@ snapshots:
 
   '@bcoe/v8-coverage@0.2.3': {}
 
-  '@braze/web-sdk@5.8.1': {}
+  '@braze/web-sdk@7.2.0': {}
 
   '@cacheable/memory@2.2.0':
     dependencies:
