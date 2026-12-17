@@ -71,7 +71,7 @@ object LinkedIn extends SharePlatform {
 
 object ShareLinks {
 
-  val defaultShares = List(Facebook, Twitter)
+  val defaultShares = List(Facebook)
 
   private[model] def create(
       platform: SharePlatform,
@@ -142,7 +142,7 @@ final case class ShareLinks(
     metadata: MetaData,
 ) {
 
-  private val elementShareOrder: List[SharePlatform] = List(Facebook, Twitter)
+  private val elementShareOrder: List[SharePlatform] = List(Facebook)
 
   private def campaignParams(platform: SharePlatform): Map[String, String] = {
     platform.campaign
@@ -155,13 +155,7 @@ final case class ShareLinks(
     sharePlatforms.map { sharePlatform =>
       val webUrlParams = campaignParams(sharePlatform)
       val href = metadata.webUrl.appendQueryParams(webUrlParams)
-
-      val contentTitle = sharePlatform match {
-        case Twitter if tags.isClimateChangeSeries => s"${metadata.webTitle} #keepitintheground"
-        case _                                     => metadata.webTitle
-      }
-
-      ShareLinks.create(sharePlatform, href = href, title = contentTitle, mediaPath = None)
+      ShareLinks.create(sharePlatform, href = href, title = metadata.webTitle, mediaPath = None)
     }
 
   def elementShares(elementId: String, mediaPath: Option[String]): Seq[ShareLink] =
@@ -172,7 +166,7 @@ final case class ShareLinks(
     })
 
   val pageShares: ShareLinkMeta = ShareLinkMeta(
-    sharesToLinks(List(Facebook, Twitter, Email)),
+    sharesToLinks(List(Facebook, Email)),
     sharesToLinks(List(LinkedIn, WhatsApp, Messenger)),
   )
 }
