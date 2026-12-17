@@ -342,7 +342,9 @@ object DotcomRenderingUtils extends DCARUrlHelper {
   }
 
   def orderBlocks(blocks: Seq[APIBlock]): Seq[APIBlock] =
-    blocks.sortBy(block => block.firstPublishedDate.orElse(block.createdDate).map(_.dateTime)).reverse
+    blocks.sortBy(block => block.firstPublishedDate.orElse(block.createdDate).map(_.dateTime))(
+      Ordering[Option[Long]].reverse,
+    )
 
   def ensureSummaryTitle(block: APIBlock): APIBlock = {
     if (block.attributes.summary.contains(true) && block.title.isEmpty) {
