@@ -344,13 +344,11 @@ trait FapiFrontPress extends EmailFrontPress with GuLogging {
       backfill <- getBackfill(collection)
       treats <- getTreats(collection)
     } yield {
-      val storyCountTotal = curated.length + backfill.length
-      val storyCountMax: Int = collection.collectionConfig.collectionType match {
-        // nav/list stories should never be capped
-        case "nav/list" => storyCountTotal
-        // other container types should be capped at a maximum number of stories set in the app config
-        case _ => Math.min(Configuration.facia.collectionCap, storyCountTotal)
-      }
+      val storyCountMax =
+        PressedCollectionVisibility.maxStoryCount(
+          collection.collectionConfig.collectionType,
+          curated.length + backfill.length,
+        )
       val storyCountVisible = Container
         .storiesCount(
           CollectionConfig.make(collection.collectionConfig),
@@ -358,26 +356,10 @@ trait FapiFrontPress extends EmailFrontPress with GuLogging {
         )
         .getOrElse(storyCountMax)
 
-      val pressedCollection = pressCollection(collection, curated, backfill, treats, storyCountMax)
+      val pressedCollection =
+        PressedCollection.fromCollectionWithCuratedAndBackfill(collection, curated, backfill, treats)
       PressedCollectionVisibility(pressedCollection, storyCountVisible)
     }
-  }
-
-  private def pressCollection(
-      collection: Collection,
-      curated: List[PressedContent],
-      backfill: List[PressedContent],
-      treats: List[PressedContent],
-      storyCount: Int,
-  ) = {
-    val trimmedCurated = curated.take(storyCount)
-    val trimmedBackfill = backfill.take(storyCount - trimmedCurated.length)
-    PressedCollection.fromCollectionWithCuratedAndBackfill(
-      collection,
-      trimmedCurated,
-      trimmedBackfill,
-      treats,
-    )
   }
 
   private[frontpress] def enrichWithNewsletterData(content: PressedContent): PressedContent = {
@@ -477,7 +459,7 @@ trait FapiFrontPress extends EmailFrontPress with GuLogging {
     val webCollections = allPressedCollections.filter(PressedCollectionVisibility.isWebCollection)
     val deduplicatedCollections = PressedCollectionDeduplication
       .deduplication(webCollections)
-      .map(_.pressedCollectionVersions)
+      .map(_.withStoryCap.pressedCollectionVersions)
       .toList
     PressedPageVersions.fromPressedCollections(path, seoData, frontProperties, deduplicatedCollections)
   }
