@@ -437,8 +437,8 @@ importers:
         specifier: 5.0.1
         version: 5.0.1
       semver:
-        specifier: ^5.4.1
-        version: 5.7.3
+        specifier: ^7.8.6
+        version: 7.8.6
       split:
         specifier: ^1.0.0
         version: 1.0.1
