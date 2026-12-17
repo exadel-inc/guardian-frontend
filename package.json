@@ -86,7 +86,7 @@
 		"pify": "^5.0.0",
 		"postcss": "^8.5.25",
 		"postcss-pxtorem": "^6.0.0",
-		"preact": "^10.5.13",
+		"preact": "^11.3.0",
 		"prettier": "^2.2.1",
 		"prettysize": "^0.1.0",
 		"qwery": "3.4.2",
