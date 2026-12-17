@@ -20,8 +20,11 @@ const task = {
 			[
 				{
 					title: 'Compile',
-					task: () => execa('tsc', ['--noEmit']),
-					onError: error,
+					task: () =>
+						execa('tsc', ['--noEmit']).catch((e) => {
+							error(ctx);
+							throw e;
+						}),
 				},
 			],
 			{ concurrent: !!ctx.verbose ? false : true },
