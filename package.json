@@ -21,7 +21,7 @@
 		"@babel/preset-typescript": "^7.29.7",
 		"@babel/register": "^7.29.7",
 		"@babel/runtime": "^7.29.10",
-		"@braze/web-sdk": "5.8.1",
+		"@braze/web-sdk": "7.2.0",
 		"@emotion/cache": "^11.13.1",
 		"@emotion/core": "^10.0.27",
 		"@emotion/react": "11.11.1",
