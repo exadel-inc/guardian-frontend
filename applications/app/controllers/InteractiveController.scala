@@ -18,6 +18,7 @@ import play.api.mvc._
 import renderers.DotcomRenderingService
 import services.dotcomrendering.{DotcomRendering, InteractivePicker, PressedInteractive}
 import services.{ArticleABTestService, CAPILookup, SubnavAgent, USElection2020AmpPages}
+import views.support.RenderOtherStatus
 
 import scala.concurrent.Future
 import scala.concurrent.duration._
@@ -167,7 +168,7 @@ class InteractiveController(
       articleAbTestService
         .renderVariant(path, ArticleBlocks)(articleModifier, modifier)(renderOriginal())
         .getOrElse(renderOriginal())
-        .recover(convertApiExceptionsWithoutEither)
+        .recover(convertApiExceptionsWithoutEither.andThen(RenderOtherStatus(_)))
     }
   }
 
