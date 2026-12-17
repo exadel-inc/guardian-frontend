@@ -52,6 +52,8 @@ trait ConfiguredTestSuite extends TestSuite with ConfiguredServer with Configure
   protected def goTo[T](path: String)(block: TestBrowser => T): T = {
     // http://stackoverflow.com/questions/7628243/intrincate-sites-using-htmlunit
     htmlUnitDriver.setJavascriptEnabled(false)
+    // HtmlUnit honours Cache-Control headers, so without this a page fetched by an earlier test is served from cache
+    htmlUnitDriver.getWebClient.getCache.clear()
     testBrowser.goTo(host + path)
     block(testBrowser)
   }
