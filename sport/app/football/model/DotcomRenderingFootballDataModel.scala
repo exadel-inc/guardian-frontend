@@ -28,7 +28,7 @@ import play.api.libs.json._
 import play.api.mvc.RequestHeader
 import org.joda.time.{LocalDate => JodaLocalDate}
 
-import java.time.LocalDate
+import java.time.{LocalDate, ZonedDateTime}
 import java.time.format.DateTimeFormatter
 
 case class TeamScore(id: String, name: String, score: Option[Int])
@@ -52,6 +52,11 @@ trait DotcomRenderingFootballDataModel {
 private object DotcomRenderingFootballDataModelImplicits {
   implicit val localDateWrites: Writes[LocalDate] = Writes[LocalDate] { date =>
     JsString(date.format(DateTimeFormatter.ISO_LOCAL_DATE))
+  }
+
+  // Play's default appends the zone id (e.g. "[Europe/London]"), which JavaScript's Date can't parse
+  implicit val zonedDateTimeWrites: Writes[ZonedDateTime] = Writes[ZonedDateTime] { dateTime =>
+    JsString(DateTimeFormatter.ISO_INSTANT.format(dateTime))
   }
 
   implicit val stageFormat: Writes[Stage] = Json.writes[Stage]
