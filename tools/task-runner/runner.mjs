@@ -89,26 +89,29 @@ const getTasksFromModule = async (taskName) => {
 /** get a list of the tasks we're going to run */
 const taskModules = await Promise.all(TASKS.map(getTasksFromModule));
 
+// shared with every task, and still available here if one of them fails
+const ctx = {
+	messages: [],
+	stdouts: [],
+	verbose: VERBOSE,
+};
+
 // run them!
 new Listr(taskModules, {
 	collapse: true,
 	renderer: IS_VERBOSE ? VerboseRenderer : 'default',
 	concurrent: VERBOSE ? false : true,
 })
-	.run({
-		// we're adding these to the [listr context](https://listr2.kilic.dev/listr/context.html)
-		messages: [],
-		stdouts: [],
-		verbose: VERBOSE,
-	})
+	// we're adding these to the [listr context](https://listr2.kilic.dev/listr/context.html)
+	.run(ctx)
 	.catch((e) => {
 		// something went wrong, so log whatever we have
 		if (!e.stderr && !e.stdout) console.log(e);
 		if (e.stderr) console.error(`\n${e.stderr.trim()}`);
 		if (e.stdout) console.log(`\n${e.stdout.trim()}`);
-		return Object.assign(e.context, { error: true });
+		return Object.assign(ctx, { error: true });
 	})
-	.then((ctx) => {
+	.then(() => {
 		if (IS_STDOUT)
 			ctx.stdouts.forEach((stdout) =>
 				console.log(stdout.toString().trim()),

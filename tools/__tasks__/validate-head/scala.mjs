@@ -17,8 +17,11 @@ const task = {
 			[
 				{
 					title: 'scalafmtCheck',
-					task: () => execa('sbt', ['scalafmtCheck', config]),
-					onError: error,
+					task: () =>
+						execa('sbt', ['scalafmtCheck', config]).catch((e) => {
+							error(ctx);
+							throw e;
+						}),
 				},
 			],
 			{ concurrent: !!ctx.verbose ? false : true },
