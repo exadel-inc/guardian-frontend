@@ -2,6 +2,7 @@ package test
 
 import com.gu.facia.client.models.CustomSubnav
 import conf.Configuration.interactive.cdnPath
+import contentapi.{ContentApiClient, HttpClient, Response}
 import controllers.InteractiveController
 import model.InteractivePage
 import model.dotcomrendering.PageType
@@ -39,29 +40,28 @@ class DCRFake() extends renderers.DotcomRenderingService {
     with PrivateMethodTester {
 
   val url = "lifeandstyle/ng-interactive/2016/mar/12/stephen-collins-cats-cartoon"
-  lazy val interactiveController = {
-    val renderer = new DCRFake()
-    val subnav = new MockSubnavAgent()
-    val newsletters = new services.NewsletterService(
+  lazy val articleAbTestService = new ArticleABTestService(
+    testContentApiClient,
+    new MockArticleAbTestAgent(),
+    wsClient,
+    new DCRFake(),
+    new MockSubnavAgent(),
+    new services.NewsletterService(
       new services.newsletters.NewsletterSignupAgent(new services.newsletters.NewsletterApi(wsClient)),
-    )
-    val articleAbTestService = new ArticleABTestService(
-      testContentApiClient,
-      new MockArticleAbTestAgent(),
-      wsClient,
-      renderer,
-      subnav,
-      newsletters,
-    )
+    ),
+  )
+
+  def makeInteractiveController(contentApiClient: ContentApiClient): InteractiveController =
     new InteractiveController(
-      contentApiClient = testContentApiClient,
+      contentApiClient = contentApiClient,
       wsClient = wsClient,
       controllerComponents = stubControllerComponents(),
-      remoteRenderer = renderer,
-      subnavAgent = subnav,
+      remoteRenderer = new DCRFake(),
+      subnavAgent = new MockSubnavAgent(),
       articleAbTestService = articleAbTestService,
     )
-  }
+
+  lazy val interactiveController = makeInteractiveController(testContentApiClient)
 
   val getWebWorkerPath = PrivateMethod[String](Symbol("getWebWorkerPath"))
 
@@ -96,5 +96,16 @@ class DCRFake() extends renderers.DotcomRenderingService {
     header("X-Accel-Redirect", result).head should be(
       s"/s3-archive/www.theguardian.com/$url",
     )
+  }
+
+  "Interactive Controller" should "render the removed page when CAPI returns 410" in {
+    val goneHttpClient = new HttpClient {
+      override def GET(url: String, headers: Iterable[(String, String)]): Future[Response] =
+        Future.successful(Response(Array.emptyByteArray, 410, "Gone"))
+    }
+    val result =
+      makeInteractiveController(new ContentApiClient(goneHttpClient)).renderInteractive(url)(TestRequest(url))
+    status(result) should be(410)
+    contentAsString(result) should include("Sorry - this page has been removed.")
   }
 }

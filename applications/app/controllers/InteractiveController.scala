@@ -18,6 +18,7 @@ import play.api.mvc._
 import renderers.DotcomRenderingService
 import services.dotcomrendering.{DotcomRendering, InteractivePicker, PressedInteractive}
 import services.{ArticleABTestService, CAPILookup, SubnavAgent, USElection2020AmpPages}
+import views.support.RenderOtherStatus
 
 import scala.concurrent.Future
 import scala.concurrent.duration._
@@ -159,7 +160,9 @@ class InteractiveController(
     }
 
     def renderOriginal(): Future[Result] =
-      lookupItemResponse(path).flatMap(response => modelAndRender(response)(pageBlocks => render(modifier(pageBlocks))))
+      lookupItemResponse(path)
+        .flatMap(response => modelAndRender(response)(pageBlocks => render(modifier(pageBlocks))))
+        .recover(convertApiExceptionsWithoutEither.andThen(RenderOtherStatus(_)))
 
     if (isUSElectionAMP) {
       renderUSElectionAMPPage(path)
