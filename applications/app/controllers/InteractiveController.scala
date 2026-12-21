@@ -160,7 +160,9 @@ class InteractiveController(
     }
 
     def renderOriginal(): Future[Result] =
-      lookupItemResponse(path).flatMap(response => modelAndRender(response)(pageBlocks => render(modifier(pageBlocks))))
+      lookupItemResponse(path)
+        .flatMap(response => modelAndRender(response)(pageBlocks => render(modifier(pageBlocks))))
+        .recover(convertApiExceptionsWithoutEither.andThen(RenderOtherStatus(_)))
 
     if (isUSElectionAMP) {
       renderUSElectionAMPPage(path)
@@ -168,7 +170,7 @@ class InteractiveController(
       articleAbTestService
         .renderVariant(path, ArticleBlocks)(articleModifier, modifier)(renderOriginal())
         .getOrElse(renderOriginal())
-        .recover(convertApiExceptionsWithoutEither.andThen(RenderOtherStatus(_)))
+        .recover(convertApiExceptionsWithoutEither)
     }
   }
 
