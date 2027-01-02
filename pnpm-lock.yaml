@@ -272,8 +272,8 @@ importers:
         specifier: ^0.0.44
         version: 0.0.44
       any-observable:
-        specifier: ^0.2.0
-        version: 0.2.0(rxjs@6.6.7)
+        specifier: ^0.6.0
+        version: 0.6.0(rxjs@6.6.7)
       autoprefixer:
         specifier: ^10.3.7
         version: 10.6.2(postcss@8.5.33)
@@ -2108,6 +2108,18 @@ packages:
       rxjs:
         optional: true
       zenObservable:
+        optional: true
+
+  any-observable@0.6.0:
+    resolution: {integrity: sha512-d4MxMWGJG3nsYf50tvqJWQzQZ4YpaOxZB3BWGS/cUNGrp7ag4WTrwXw96jgkCKhOlwIObk65RE0u2ipIiFr+MA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      rxjs: '*'
+      zen-observable: '*'
+    peerDependenciesMeta:
+      rxjs:
+        optional: true
+      zen-observable:
         optional: true
 
   anymatch@3.1.3:
@@ -6940,6 +6952,10 @@ snapshots:
   ansi-styles@6.2.3: {}
 
   any-observable@0.2.0(rxjs@6.6.7):
+    optionalDependencies:
+      rxjs: 6.6.7
+
+  any-observable@0.6.0(rxjs@6.6.7):
     optionalDependencies:
       rxjs: 6.6.7
 

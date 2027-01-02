@@ -44,7 +44,7 @@
     "@types/node": "24.12.4",
 		"@types/webpack-env": "^1.16.2",
 		"@types/youtube": "^0.0.44",
-		"any-observable": "^0.2.0",
+		"any-observable": "^0.6.0",
 		"autoprefixer": "^10.3.7",
 		"babel-core": "^7.0.0-bridge.0",
 		"babel-loader": "^8.1.0",
