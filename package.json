@@ -82,7 +82,7 @@
 		"mkdirp": "^1.0.4",
 		"mockdate": "^3.0.5",
 		"object-fit-videos": "^1.0.3",
-		"ophan-tracker-js": "1.4.0",
+		"ophan-tracker-js": "2.0.2",
 		"pify": "^5.0.0",
 		"postcss": "^8.5.25",
 		"postcss-pxtorem": "^6.0.0",
